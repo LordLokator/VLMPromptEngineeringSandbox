@@ -37,8 +37,8 @@ dependencies = [
     "loguru",
     "opencv-python-headless",
     "numpy",              # the gpu extra pins it (coupled set)
-    "openai==3.57.0",
-    "anthropic==2.12.0",
+    "openai==3.58.0",
+    "anthropic==2.13.0",
     "python-dotenv",      # loads .env; uvicorn[standard] already requires it, declared because the app imports it
 ]
 
