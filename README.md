@@ -360,7 +360,9 @@ real weights, answer quality, VRAM and latency.
   2026-11-27 and are ignored in [`osv-scanner.toml`](osv-scanner.toml) until 2027-02-28, each with its reason (read from
   code and configuration, no exploit attempted). The reasons depend on the pinned model revision and on loading it from
   a local snapshot; for GHSA-x9r9-c232-4q39, model loading does call the affected function, on a snapshot that has no
-  `custom_generate/` directory.
+  `custom_generate/` directory. Two more were added on 2026-12-26, with the same expiry: GHSA-p9cj-vqc4-6qf6
+  (`transformers serve`, which this app never runs) and GHSA-rr9w-vmjp-9cg9 (`ImageMath` division in pillow, which comes
+  with the `gpu` extra; no use found, and no fixed release).
 - **Remote code:** the model loads with `trust_remote_code=True`. The app downloads one fixed repository revision and
   gives the loaders only that local directory; with `transformers==4.57.6`, passing the repository name and
   `revision=` was not enough (`AutoProcessor` looked up the files that choose which code to run on the `main` branch).
