@@ -1,4 +1,5 @@
-# Reviewed 2026-11-27 for transformers 4.57.6 with VideoLLaMA3-7B at MODEL_REVISION (utils/vlm_wrapper.py).
+# Reviewed 2026-11-27 (last two entries: 2026-12-26) for transformers 4.57.6 with VideoLLaMA3-7B at MODEL_REVISION
+# (utils/vlm_wrapper.py).
 # The reasons depend on that revision and on loading from the pinned local snapshot: review again if either changes.
 # Ignoring an ID also ignores its aliases. After effectiveUntil the finding fails the scan again.
 
@@ -31,3 +32,13 @@ reason = "Trainer checkpoint loading with torch below 2.6. Trainer is not used, 
 id = "PYSEC-2025-217"
 effectiveUntil = 2027-02-28
 reason = "X-CLIP checkpoint conversion of untrusted files. The app runs no conversion scripts. OSV lists last_affected 5.0.0rc0 and no fixed version."
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+effectiveUntil = 2027-02-28
+reason = "Needs an ImageMath integer divide or modulo on untrusted pixels. No ImageMath use found (2026-12-26) in the app, the pinned remote code, transformers 4.57.6, imageio 2.39.0 or accelerate 1.16.0. pillow comes in through imageio. No fixed release; 13.0.0 is the last affected."
+
+[[IgnoredVulns]]
+id = "GHSA-p9cj-vqc4-6qf6"
+effectiveUntil = 2027-02-28
+reason = "Only the `transformers serve` command (commands/serving.py), which the app and its scripts never run. Fixed in 5.25.0; 5.x is untried with this model."
