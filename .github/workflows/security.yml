@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.11.19"
           enable-cache: false
@@ -43,7 +43,7 @@ jobs:
         run: >-
           uv pip compile pyproject.toml --extra gpu --python-version 3.11
           --python-platform x86_64-unknown-linux-gnu -o osv-requirements.txt
-      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+      - uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         # Scans the list generated above and fails the job on any advisory that osv-scanner.toml does not list.
         # Transitive versions are resolved on each run, so a new advisory can fail a run without a repo change.
         with:
