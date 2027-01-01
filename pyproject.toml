@@ -37,8 +37,8 @@ dependencies = [
     "loguru",
     "opencv-python-headless",
     "numpy",              # the gpu extra pins it (coupled set)
-    "openai==3.58.0",
-    "anthropic==2.13.0",
+    "openai==3.76.1",
+    "anthropic==2.25.0",
     "python-dotenv",      # loads .env; uvicorn[standard] already requires it, declared because the app imports it
 ]
 
@@ -68,9 +68,9 @@ gpu = [
 # SDK and OTLP exporter are one release train (1.45.2); the FastAPI instrumentation is beta-only
 # (0.66b2) and must match that train. Versions checked on PyPI 2026-11-25. Bump them together.
 otel = [
-    "opentelemetry-sdk==1.45.2",
-    "opentelemetry-exporter-otlp==1.45.2",
-    "opentelemetry-instrumentation-fastapi==0.66b2",
+    "opentelemetry-sdk==1.46.2",
+    "opentelemetry-exporter-otlp==1.46.2",
+    "opentelemetry-instrumentation-fastapi==0.67b2",
 ]
 # dev: tests and lint, GPU-free (no torch, transformers, flash-attn or decord).
 dev = [
